@@ -28,13 +28,14 @@
 <div class="row"><label for="diary">どんな場面で迷いましたか？</label><small id="count">0 / 500</small></div>
 <textarea id="diary" maxlength="500" rows="4" required placeholder="例：お客様から直接のしを頼まれた時、包装代をいただくか迷った。"></textarea>
 <div class="examples"><small>例文を使う</small><button type="button">包装代</button><button type="button">のしの名入れ</button><button type="button">お届け日</button></div>
-<div class="actions"><button class="primary" id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>関連する手順を探す</button></div>
+<div class="actions"><button type="button" id="saveDraft">日報だけ保存</button><button class="primary" id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>関連する手順を探す</button></div>
 </form>
 <div id="results" hidden><h2 tabindex="-1">関連する手順</h2><p>内容を確認して、日報と一緒に残す手順を選んでください。</p><div id="matches"></div><details><summary>ほかの手順から選ぶ</summary><div id="others"></div></details></div>
 </section>
-<section id="notes" hidden><div class="eyebrow">販売研修　／　復習</div><h1>個人メモ</h1><p id="noteInfo"></p><div id="entries"></div></section>
+<section id="notes" hidden><div class="eyebrow">販売研修　／　復習</div><h1>個人メモ</h1><p id="noteInfo"></p><div id="drafts"></div><div id="entries"></div></section>
 <section id="manual" hidden><div class="eyebrow">販売研修　／　手順の管理</div><h1>共通手順</h1><p>模擬店の手順を検索・改訂できます。改訂すると、対応する個人メモに再確認の印が付きます。</p>
-<details id="pdf"><summary>手順書のPDFを読み取る</summary><p>同梱の samples/manual.pdf で試せます。読み取りだけでは登録されません。</p><input type="file" accept="application/pdf" id="upload"><div id="preview"></div></details>
+<details id="pdf"><summary>手順書のPDFを登録</summary><p>samples/manual.pdf または samples/update.pdf を選択してください。登録後、変更・追加する手順を個別に承認できます。</p><input type="file" accept="application/pdf" id="upload"><div id="preview"></div></details>
+<div id="documents"></div>
 <input type="search" id="filter" aria-label="共通手順を検索" placeholder="手順番号やキーワードで絞り込み">
 <div id="rules"></div></section>
 <footer>練習用です。個人情報や社内資料は使わないでください。<br><span id="storage"></span></footer>

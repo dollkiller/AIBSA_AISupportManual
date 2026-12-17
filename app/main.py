@@ -1,16 +1,14 @@
 """開発用API。1人分のデモにつき、ローカルの架空データ専用。"""
 from contextlib import asynccontextmanager
-from io import BytesIO
 from pathlib import Path
-import re
 
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
-from pypdf import PdfReader
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from . import manual
 from .search import clean, search
 from .store import ROOT, connect, current, init_db, list_notes
 
@@ -21,8 +19,17 @@ class Text(BaseModel):
 
 
 class Entry(Text):
-    rule: str = Field(pattern=r"^R[0-9]{2}$")
+    rule: str = Field(pattern=f"^{manual.RULE_ID}$")
     version: int = Field(ge=1)
+
+
+class Link(Entry):
+    draft: int | None = Field(default=None, ge=1)
+
+
+class Approval(BaseModel):
+    rule: str = Field(pattern=f"^{manual.RULE_ID}$")
+    version: int = Field(ge=0)
 
 
 class Review(BaseModel):
@@ -48,7 +55,14 @@ def create_app(path: Path = ROOT / "data" / "kayui.sqlite3"):
     @api.get("/api/state")
     def state():
         with connect(path) as db:
-            return {"rules": current(db), "notes": list_notes(db)}
+            drafts = db.execute("SELECT * FROM drafts ORDER BY id DESC")
+            return {"rules": current(db), "notes": list_notes(db), "drafts": [dict(r) for r in drafts]}
+
+    @api.post("/api/drafts", status_code=201)
+    def add_draft(body: Text):
+        with connect(path) as db:
+            draft = db.execute("INSERT INTO drafts(diary) VALUES (?)", (body.text,))
+            return {"id": draft.lastrowid}
 
     @api.post("/api/search")
     def candidates(body: Text):
@@ -64,10 +78,14 @@ def create_app(path: Path = ROOT / "data" / "kayui.sqlite3"):
         return row
 
     @api.post("/api/notes", status_code=201)
-    def save(body: Entry):
+    def save(body: Link):
         with connect(path) as db:
             db.execute("BEGIN IMMEDIATE")
             check_version(db, body.rule, body.version)
+            if body.draft is not None:
+                match = db.execute("DELETE FROM drafts WHERE id=? AND diary=?", (body.draft, body.text))
+                if match.rowcount != 1:
+                    raise HTTPException(409, "この日報は処理済みか、内容が変更されています。")
             n = db.execute("INSERT INTO notes(diary,rule,version) VALUES (?,?,?)",
                            (body.text, body.rule, body.version))
             return {"id": n.lastrowid}
@@ -95,30 +113,22 @@ def create_app(path: Path = ROOT / "data" / "kayui.sqlite3"):
 
     @api.post("/api/preview")
     def preview(file: UploadFile):
-        """同梱テンプレートの読取のみ。外部PDFの本番受け入れは対象外。"""
-        raw = file.file.read(2_000_001)
-        if len(raw) > 2_000_000:
-            raise HTTPException(413, "2 MB以下のPDFを選択してください。")
-        try:
-            if not raw.startswith(b"%PDF-"):
-                raise ValueError()
-            doc = PdfReader(BytesIO(raw))
-            if doc.is_encrypted or len(doc.pages) > 5:
-                raise ValueError()
-            rows = {}
-            for i, page in enumerate(doc.pages, 1):
-                for line in page.extract_text().splitlines():
-                    m = re.fullmatch(r"(R[0-9]{2})\s+(.{1,500})", line.strip())
-                    if m:
-                        key, text = m.groups()
-                        if key in rows:
-                            raise ValueError()
-                        rows[key] = {"id": key, "text": text, "page": i}
-            if not rows:
-                raise ValueError()
-            return list(rows.values())
-        except Exception as exc:
-            raise HTTPException(422, "読取不可。samples/manual.pdf の書式を確認してください。") from exc
+        return manual.parse(file.file.read(2_000_001))[2]
+
+    @api.post("/api/documents")
+    def register_pdf(file: UploadFile):
+        with connect(path) as db:
+            return manual.register(db, file.file.read(2_000_001))
+
+    @api.get("/api/documents")
+    def documents():
+        with connect(path) as db:
+            return manual.documents(db)
+
+    @api.post("/api/documents/{doc}/approve")
+    def approve(doc: int, body: Approval):
+        with connect(path) as db:
+            return manual.approve(db, doc, body.rule, body.version)
 
     api.mount("/", StaticFiles(directory=ROOT / "app" / "static", html=True))
     return api

@@ -36,6 +36,16 @@ def init_db(path):
                 rule TEXT NOT NULL, version INTEGER NOT NULL,
                 created TEXT DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY(rule,version) REFERENCES rules(id,version));
+            CREATE TABLE IF NOT EXISTS drafts(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                diary TEXT NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP);
+            CREATE TABLE IF NOT EXISTS documents(
+                id INTEGER PRIMARY KEY, sha TEXT NOT NULL UNIQUE, edition TEXT,
+                created TEXT DEFAULT CURRENT_TIMESTAMP);
+            CREATE TABLE IF NOT EXISTS sources(
+                doc INTEGER REFERENCES documents(id), rule TEXT, page INTEGER NOT NULL,
+                body TEXT NOT NULL, base INTEGER NOT NULL, linked INTEGER,
+                PRIMARY KEY(doc,rule), FOREIGN KEY(rule,linked) REFERENCES rules(id,version));
         """)
         rows = json.loads(SAMPLES.read_text(encoding="utf-8"))["manual"]
         db.executemany("INSERT OR IGNORE INTO rules VALUES (:id,1,:text)", rows)

@@ -36,13 +36,22 @@ function offline(path, input) {
     rules: window.KAYUI.manual.map(r=>({...r,version:1})), notes:[]
   };
   const lookup = id=>db.rules.find(row=>row.id===id);
-  if(path==="/state") return {rules:db.rules,notes:db.notes.map(n=>{
+  db.drafts ??= [];
+  if(path==="/state") return {rules:db.rules,drafts:db.drafts,notes:db.notes.map(n=>{
     const r=lookup(n.rule); return {...n,latest:r.version,text:r.text};
   })};
   if(path==="/search") return rank(db.rules,input.text);
-  if(path==="/notes" || path==="/revisions"){
+  if(path==="/drafts"){
+    db.counter=(db.counter||0)+1;
+    db.drafts.unshift({id:db.counter,diary:input.text});
+  } else if(path==="/notes" || path==="/revisions"){
     const r=lookup(input.rule);
     if(r.version!==input.version) throw Error("手順を再読み込みしてください。");
+    if(path==="/notes" && input.draft!=null){
+      const i=db.drafts.findIndex(d=>d.id===input.draft && d.diary===input.text);
+      if(i<0) throw Error("日報を再読み込みしてください。");
+      db.drafts.splice(i,1);
+    }
     if(path==="/notes") db.notes.unshift({id:db.notes.length+1,diary:input.text,
       rule:r.id,version:r.version,original:r.text});
     else {

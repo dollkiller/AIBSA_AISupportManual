@@ -23,3 +23,14 @@ test("only the linked note is marked",()=>{
   call("/notes/1/review",{version:2});
   assert.equal(changed().length,0);
 });
+test("diary can be linked later exactly once",()=>{
+  const call=ctx.offline;
+  call("/drafts",{text:"包装の練習"});
+  const draft=call("/state").drafts[0];
+  const link={draft:draft.id,text:draft.diary,rule:"R02",version:1};
+  assert.throws(()=>call("/notes",{...link,version:9}));
+  assert.equal(call("/state").drafts.length,1);
+  call("/notes",link);
+  assert.deepEqual(call("/state").drafts.length,0);
+  assert.throws(()=>call("/notes",link));
+});
