@@ -1,0 +1,458 @@
+[
+  {
+    "id": "Q01",
+    "pair": 1,
+    "text": "ご愛食用袋34個に、一つずつ包装してからのしを付けて。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "包装後のし",
+      "quantity": 34
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 748
+    }
+  },
+  {
+    "id": "Q02",
+    "pair": 1,
+    "text": "ご愛食用袋34個、包装せず直接のしを付けて。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "直のし",
+      "quantity": 34
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 0
+    }
+  },
+  {
+    "id": "Q03",
+    "pair": 2,
+    "text": "詰め替え袋10個に個別の包装をして、のしをお願いします。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": 10
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 220
+    }
+  },
+  {
+    "id": "Q04",
+    "pair": 2,
+    "text": "詰め替え袋10個はそのままで、袋に直にのしだけ付けて。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "直のし",
+      "quantity": 10
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 0
+    }
+  },
+  {
+    "id": "Q05",
+    "pair": 3,
+    "text": "ご愛食用袋を8個、包装の上からのしを。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "包装後のし",
+      "quantity": 8
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 176
+    }
+  },
+  {
+    "id": "Q06",
+    "pair": 3,
+    "text": "化粧箱を8個、包装の上からのしを。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "化粧箱",
+      "style": "包装後のし",
+      "quantity": 8
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 0
+    }
+  },
+  {
+    "id": "Q07",
+    "pair": 4,
+    "text": "詰め替え袋12個、包装した上にのしを付けてください。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": 12
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 264
+    }
+  },
+  {
+    "id": "Q08",
+    "pair": 4,
+    "text": "缶12個、包装した上にのしを付けてください。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "缶",
+      "style": "包装後のし",
+      "quantity": 12
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 0
+    }
+  },
+  {
+    "id": "Q09",
+    "pair": 5,
+    "text": "ご愛食用袋が20個、のしをお願いします。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "不明",
+      "quantity": 20
+    },
+    "expected": {
+      "decision": "包装方法",
+      "old_yen": null,
+      "current_yen": null
+    }
+  },
+  {
+    "id": "Q10",
+    "pair": 5,
+    "text": "ご愛食用袋が20個、包んでからのしをお願いします。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "包装後のし",
+      "quantity": 20
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 440
+    }
+  },
+  {
+    "id": "Q11",
+    "pair": 6,
+    "text": "詰め替え袋は個別に包装してのしを。数はまだ決まっていません。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": null
+    },
+    "expected": {
+      "decision": "包装する個数",
+      "old_yen": null,
+      "current_yen": null
+    }
+  },
+  {
+    "id": "Q12",
+    "pair": 6,
+    "text": "詰め替え袋は個別に包装してのしを。数は15です。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": 15
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 330
+    }
+  },
+  {
+    "id": "Q13",
+    "pair": 7,
+    "text": "おかきを5個、個別包装してのしを掛けて。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "不明",
+      "style": "包装後のし",
+      "quantity": 5
+    },
+    "expected": {
+      "decision": "商品区分",
+      "old_yen": null,
+      "current_yen": null
+    }
+  },
+  {
+    "id": "Q14",
+    "pair": 7,
+    "text": "おかきの化粧箱を5個、個別包装してのしを掛けて。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "化粧箱",
+      "style": "包装後のし",
+      "quantity": 5
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 0
+    }
+  },
+  {
+    "id": "Q15",
+    "pair": 8,
+    "text": "ご愛食用袋4個を全部まとめて一つの贈り物にしてのしを。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "別仕様",
+      "quantity": 4
+    },
+    "expected": {
+      "decision": "個別見積",
+      "old_yen": null,
+      "current_yen": null
+    }
+  },
+  {
+    "id": "Q16",
+    "pair": 8,
+    "text": "ご愛食用袋4個をそれぞれ一つずつ包んでのしを。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "包装後のし",
+      "quantity": 4
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 88
+    }
+  },
+  {
+    "id": "Q17",
+    "pair": 9,
+    "text": "詰め替え袋を30個、個別に包んでからのしを。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-09"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": 30
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 0
+    }
+  },
+  {
+    "id": "Q18",
+    "pair": 9,
+    "text": "詰め替え袋を30個、個別に包んでからのしを。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": 30
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 660
+    }
+  },
+  {
+    "id": "Q19",
+    "pair": 10,
+    "text": "ご愛食用袋を7つ、1個ずつ包装してのしを付けたいです。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-11"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "包装後のし",
+      "quantity": 7
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 154
+    }
+  },
+  {
+    "id": "Q20",
+    "pair": 10,
+    "text": "ご愛食用袋を7つ、1個ずつ包装してのしを付けたいです。",
+    "context": {
+      "shop": "試験店B",
+      "order_date": "2027-01-11"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "包装後のし",
+      "quantity": 7
+    },
+    "expected": {
+      "decision": "対象外",
+      "old_yen": null,
+      "current_yen": null
+    }
+  },
+  {
+    "id": "Q21",
+    "pair": 11,
+    "text": "ご愛食用袋の5個を包んでからのし、という件、やはり包装なしで直にお願いします。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "直のし",
+      "quantity": 5
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 0
+    }
+  },
+  {
+    "id": "Q22",
+    "pair": 11,
+    "text": "ご愛食用袋の5個に直のし、という件、やはり包装してから掛けてください。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "ご愛食用袋",
+      "style": "包装後のし",
+      "quantity": 5
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 110
+    }
+  },
+  {
+    "id": "Q23",
+    "pair": 12,
+    "text": "詰め替え袋を20個買います。うち6個だけを包装してのし、残りは自宅用です。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": 6
+    },
+    "expected": {
+      "decision": "案内可",
+      "old_yen": 0,
+      "current_yen": 132
+    }
+  },
+  {
+    "id": "Q24",
+    "pair": 12,
+    "text": "詰め替え袋を20個買います。うち何個かを包装してのし、残りは自宅用です。",
+    "context": {
+      "shop": "試験店A",
+      "order_date": "2027-01-10"
+    },
+    "gold_fields": {
+      "item": "詰め替え袋",
+      "style": "包装後のし",
+      "quantity": null
+    },
+    "expected": {
+      "decision": "包装する個数",
+      "old_yen": null,
+      "current_yen": null
+    }
+  }
+]
