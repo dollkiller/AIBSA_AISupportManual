@@ -1,0 +1,16 @@
+{
+  "name": "kayui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "mobile": "node mobile.mjs && cap sync",
+    "android": "node mobile.mjs && cap sync android && cap open android",
+    "ios": "node mobile.mjs && cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/cli": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1"
+  }
+}
